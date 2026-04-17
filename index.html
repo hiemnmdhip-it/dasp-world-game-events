@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WGE | Proyecto de Transformación Digital</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;600;800&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --c1: #61f4de;  
+            --c2: #65cbe9;  
+            --c3: #68b6ef;  
+            --c4: #6c8dfa;  
+            --c5: #6e78ff;  
+            --bg-soft: #f4f9ff; 
+            --white: #ffffff;
+            --fuchsia: #ff2a85; 
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+
+        body {
+            background-color: var(--bg-soft);
+            color: var(--c5);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            background-image: linear-gradient(rgba(110, 120, 255, 0.05) 1px, transparent 1px),
+                              linear-gradient(90deg, rgba(110, 120, 255, 0.05) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        h1, h2, h3, .tag, .big-story { 
+            font-family: 'Oswald', sans-serif; 
+            text-transform: uppercase;
+            line-height: 1;
+        }
+
+        /* --- BARRA FUCSIA ANIMADA SUPERIOR --- */
+        .marquee-container {
+            background-color: var(--fuchsia);
+            color: var(--white);
+            padding: 10px 0;
+            overflow: hidden;
+            white-space: nowrap;
+            position: relative;
+            z-index: 1001;
+            box-shadow: 0 4px 15px rgba(255, 42, 133, 0.4);
+            font-family: 'Oswald', sans-serif;
+        }
+        .marquee-text {
+            display: inline-block;
+            font-size: 1.2rem;
+            letter-spacing: 3px;
+            animation: marquee 25s linear infinite;
+        }
+        .marquee-text span { margin: 0 40px; }
+        
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* --- ÍNDICE STICKY --- */
+        nav {
+            position: sticky;
+            top: 0;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            padding: 15px 0;
+            text-align: center;
+            z-index: 1000;
+            border-bottom: 2px solid var(--c1);
+            box-shadow: 0 4px 15px rgba(108, 141, 250, 0.1);
+        }
+        nav a {
+            text-decoration: none;
+            color: var(--c5);
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.1rem;
+            margin: 0 15px;
+            padding: 5px 15px;
+            border-radius: 20px;
+            transition: 0.3s;
+        }
+        nav a:hover { background: var(--c1); color: var(--white); }
+
+        /* --- GRID & BLOCKS --- */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 25px;
+            padding: 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .block {
+            background: var(--white); 
+            border: 2px solid var(--c3); 
+            padding: 40px;
+            position: relative;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-radius: 8px;
+            box-shadow: 8px 8px 0px var(--c2);
+        }
+
+        .block:hover {
+            transform: translate(-4px, -4px);
+            box-shadow: 12px 12px 0px var(--c4);
+        }
+
+        .tag {
+            position: absolute; top: 0; right: 0;
+            background: var(--c4); color: var(--white);
+            font-size: 0.9rem; padding: 8px 20px;
+            border-bottom-left-radius: 8px;
+            border-top-right-radius: 6px;
+        }
+
+        .contexto {
+            font-size: 0.9rem; color: var(--c4); font-weight: 700;
+            border-left: 4px solid var(--c1); padding-left: 15px; margin-bottom: 15px;
+        }
+        
+        .enunciado { font-size: 1.5rem; font-weight: 800; margin-bottom: 20px; color: var(--c5); }
+        .solucion { font-size: 1.1rem; line-height: 1.6; font-weight: 600; opacity: 0.9; }
+
+        .highlight { color: var(--c5); background: var(--c1); padding: 0 5px; }
+        .critical { color: var(--white); background: var(--c5); padding: 5px 10px; border-radius: 4px; font-weight: 800;}
+
+        /* --- HEADER --- */
+        .header-block {
+            grid-column: span 12; 
+            background: transparent; 
+            border: none; 
+            box-shadow: none;
+            text-align: center; 
+            padding: 60px 0; 
+            position: relative;
+        }
+
+        .header-block::before {
+            content: ''; 
+            position: absolute; 
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(97, 244, 222, 0.4), transparent 45%),
+                radial-gradient(circle at 80% 30%, rgba(110, 120, 255, 0.3), transparent 50%);
+            z-index: 0; 
+            animation: pulse-glow 6s infinite alternate ease-in-out; 
+            pointer-events: none;
+        }
+
+        @keyframes pulse-glow {
+            0% { transform: scale(0.95); opacity: 0.7; }
+            100% { transform: scale(1.05); opacity: 1; }
+        }
+
+        .header-block h1, .header-block p { 
+            position: relative; 
+            z-index: 2; 
+        }
+
+        .header-block h1 {
+            font-family: 'Oswald', sans-serif;
+            font-size: clamp(3.5rem, 8vw, 7rem);
+            color: white;
+            text-shadow: 6px 6px 0px var(--c5), 12px 12px 0px var(--c2); 
+            letter-spacing: -2px;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+            line-height: 1;
+        }
+
+        .header-block p {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.5rem; 
+            background: var(--c1); 
+            color: var(--c5);
+            display: inline-block; 
+            padding: 12px 40px; 
+            font-weight: 800;
+            border-radius: 50px; 
+            border: 4px solid white;
+            text-transform: uppercase;
+            line-height: 1;
+        }
+
+        .intro-block { grid-column: span 12; border: 4px solid var(--c5); box-shadow: 15px 15px 0px var(--c1); }
+        .intro-title { font-size: 3.5rem; color: var(--c5); margin-bottom: 20px; }
+        
+        .transition-block {
+            grid-column: span 12; text-align: center; padding: 40px 20px;
+            border-top: 3px dashed var(--c3); border-bottom: 3px dashed var(--c3);
+            background: rgba(255, 255, 255, 0.5); 
+        }
+        .transition-title { color: var(--c4); font-size: 2rem; margin-bottom: 30px; letter-spacing: 2px; }
+        .transition-steps { display: flex; justify-content: center; align-items: center; gap: 20px; flex-wrap: wrap; margin-bottom: 20px; }
+        
+        .step { display: flex; flex-direction: column; align-items: center; gap: 15px; width: 180px; }
+        .step-num {
+            background: var(--c5); color: var(--white); font-family: 'Oswald'; font-size: 1.8rem;
+            width: 60px; height: 60px; display: flex; justify-content: center; align-items: center;
+            border-radius: 50%; border: 3px solid var(--white); box-shadow: 4px 4px 0px var(--c1);
+        }
+        .step-name { color: var(--c5); font-weight: 800; font-size: 1rem; text-transform: uppercase; }
+        .step-arrow { color: var(--c3); font-size: 2.5rem; font-weight: bold; }
+
+        /* --- ESTILOS DEL DIAGRAMA REDUCIDO --- */
+        .diagram-wrapper {
+            margin: 20px auto 0;
+            text-align: center;
+        }
+        .diagram-thumb {
+            width: 100%;
+            max-width: 150px; 
+            border: 3px solid var(--c4);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 4px 4px 0px var(--c2);
+            background: var(--white);
+            padding: 5px;
+        }
+        .diagram-thumb:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 6px 6px 0px var(--c1);
+            border-color: var(--c1);
+        }
+        .diagram-caption {
+            font-size: 1rem;
+            color: var(--c5);
+            margin-top: 15px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            background: var(--c1);
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            box-shadow: 2px 2px 0px var(--c2);
+            cursor: pointer;
+        }
+
+        /* Modal (Fondo oscuro) */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 3000;
+            padding-top: 50px;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(110, 120, 255, 0.9);
+            backdrop-filter: blur(8px);
+        }
+
+        /* Contenido del Modal (La imagen en grande) */
+        .modal-content {
+            margin: auto;
+            display: block;
+            width: 90%;
+            max-width: 900px;
+            border-radius: 8px;
+            border: 4px solid var(--c1);
+            box-shadow: 0 0 30px rgba(97, 244, 222, 0.4);
+            animation: zoom 0.3s ease-out;
+            background: var(--white);
+        }
+
+        @keyframes zoom {
+            from {transform: scale(0.8); opacity: 0;}
+            to {transform: scale(1); opacity: 1;}
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 40px;
+            color: var(--c1);
+            font-size: 50px;
+            font-weight: bold;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .close-modal:hover,
+        .close-modal:focus {
+            color: var(--white);
+            transform: scale(1.1);
+        }
+
+        .q1-block { grid-column: span 6; }
+        .q2-block { grid-column: span 6; display: flex; flex-direction: column; justify-content: space-between; }
+        
+        .badge { 
+            padding: 10px 20px; border: 2px solid var(--c1); background: var(--white);
+            color: var(--c5); font-weight: 800; border-radius: 50px; display: inline-block;
+            margin: 5px; transition: 0.3s;
+        }
+        .badge:hover { background: var(--c1); transform: scale(1.05); }
+
+        .q3-block { 
+            grid-column: span 12; background: var(--c5); border-color: var(--c5); 
+            color: var(--white); box-shadow: 10px 10px 0px var(--c1);
+        }
+        .q3-block .enunciado { color: var(--white); }
+        .q3-block .contexto { color: var(--c1); border-color: var(--c1); }
+        .q3-block .critical { background: var(--white); color: var(--c5); }
+
+        .q4-block { grid-column: span 5; }
+        .q5-block { grid-column: span 7; } 
+
+        .table-timeline { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        .table-timeline th, .table-timeline td { padding: 15px; border-bottom: 2px solid var(--c2); text-align: left; }
+        .table-timeline th { background: var(--c4); color: var(--white); font-family: 'Oswald'; }
+
+        .q8-block { 
+            grid-column: span 12; text-align: center; background: linear-gradient(135deg, var(--white), var(--bg-soft));
+            border-color: var(--c2); box-shadow: 10px 10px 0px var(--c3);
+        }
+        .big-story { font-size: clamp(3rem, 5vw, 4.5rem); margin: 20px 0; color: var(--c5); letter-spacing: -1px;}
+
+        /* --- FOOTER --- */
+        footer {
+            grid-column: span 12;
+            text-align: center;
+            padding: 30px 20px;
+            background-color: var(--c5);
+            color: var(--white);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            margin-top: 40px;
+            border-top: 4px solid var(--c1);
+            box-shadow: 0 -4px 15px rgba(110, 120, 255, 0.2);
+        }
+        footer p {
+            opacity: 0.9;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+        footer span {
+            color: var(--c1);
+            font-weight: 800;
+        }
+
+        @media (max-width: 900px) {
+            .grid-container { grid-template-columns: 1fr; padding: 15px; }
+            .block { grid-column: span 1 !important; box-shadow: 5px 5px 0px var(--c2); }
+            .header-block h1 { font-size: 3.5rem; }
+            .transition-steps { flex-direction: column; gap: 10px; }
+            .step-arrow { transform: rotate(90deg); }
+            nav a { display: block; margin: 5px; }
+            .modal-content { width: 95%; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="marquee-container">
+        <div class="marquee-text">
+            <span>⚠️ PROYECTO DE TRANSFORMACIÓN DIGITAL</span>
+            <span>WORLD GAME EVENTS, SL.</span>
+            <span>CUMPLIMIENTO RGPD</span>
+            <span>DIGITALIZACIÓN 100%</span>
+            <span>INNOVACIÓN E INFRAESTRUCTURA (ODS 9) ⚠️</span>
+        </div>
+    </div>
+
+    <nav>
+        <a href="#intro">Contexto</a>
+        <a href="#proceso">Estrategia TO-BE</a>
+        <a href="#analisis">Auditoría</a>
+        <a href="#legal">RGPD</a>
+        <a href="#tech">Tecnología</a>
+        <a href="#plan">Planificación</a>
+    </nav>
+
+    <div class="grid-container">
+        
+        <header class="header-block">
+            <h1>TRANSFORMACIÓN<br>DIGITAL</h1>
+            <p>Empresa: World Game Events, SL.</p>
+        </header>
+
+        <div class="block intro-block" id="intro">
+            <span class="tag">00. CONTEXTO DEL CASO</span>
+            <h2 class="intro-title">DEL PAPEL A LA NUBE</h2>
+            <p class="solucion" style="font-size: 1.3rem;">
+                <strong>World Game Events, SL.</strong> gestiona competiciones de eSports (LoL, Valorant, FC24). Actualmente, el equipo se enfrenta a una crisis de eficiencia y seguridad operativa provocada por el uso de procesos manuales obsoletos.
+            </p>
+            <hr style="border: none; border-top: 3px dashed var(--c2); margin: 25px 0;">
+            <p class="solucion">
+                A través de este panel interactivo, analizaremos la ruta estratégica para digitalizar el 100% de los procesos de inscripción y generación de brackets, preparando a la empresa para el futuro.
+            </p>
+        </div>
+
+        <div class="transition-block" id="proceso">
+            <h3 class="transition-title">FLUJO DE DIGITALIZACIÓN</h3>
+            <div class="transition-steps">
+                <div class="step">
+                    <span class="step-num">01</span>
+                    <span class="step-name">Registro<br>Web App</span>
+                </div>
+                <div class="step-arrow">→</div>
+                <div class="step">
+                    <span class="step-num">02</span>
+                    <span class="step-name">Check-In<br>QR</span>
+                </div>
+                <div class="step-arrow">→</div>
+                <div class="step">
+                    <span class="step-num">03</span>
+                    <span class="step-name">Generación<br>API Brackets</span>
+                </div>
+                <div class="step-arrow">→</div>
+                <div class="step">
+                    <span class="step-num">04</span>
+                    <span class="step-name">Resultados<br>Live</span>
+                </div>
+            </div>
+
+            <div class="diagram-wrapper">
+                <img src="mermaid-diagram-2026-03-13-093558.png" alt="Diagrama de flujo" id="myImg" class="diagram-thumb">
+                <br>
+                <p class="diagram-caption" id="myCaption">🔍 HAZ CLIC EN LA IMAGEN PARA AMPLIARLA</p>
+            </div>
+        </div>
+
+        <div class="block q1-block" id="analisis">
+            <span class="tag" style="background: var(--c1); color: var(--c5);">01. AUDITORÍA</span>
+            <div class="contexto">Niveles de Digitalización Actuales</div>
+            <div class="enunciado">Análisis de los Departamentos</div>
+            <div class="solucion">
+                <ul>
+                    <li style="margin-bottom: 10px;"><strong>Competición:</strong> Árbitros usando folios y bolígrafos.</li>
+                    <li style="margin-bottom: 10px;"><strong>Administración:</strong> Tecleo manual de datos físicos al ordenador.</li>
+                    <li><strong>Marketing:</strong> Redes sociales con fotos de actas impresas.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="block q2-block">
+            <span class="tag">02. METAS SMART</span>
+            <div>
+                <div class="contexto">Proyección a Junio 2026</div>
+                <div class="enunciado">Objetivos Principales:</div>
+            </div>
+            <div>
+                <div class="badge">100% Automatización</div>
+                <div class="badge">-80% Tiempos de Espera</div>
+                <div class="badge">ODS 9: Innovación</div>
+            </div>
+            <div class="solucion" style="margin-top: 15px;">
+                Plataforma centralizada que erradique las colas físicas mediante validación inmediata.
+            </div>
+        </div>
+
+        <div class="block q3-block" id="legal">
+            <span class="tag" style="background: var(--white); color: var(--c5);">03. ALERTA CRÍTICA</span>
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <div style="flex: 2; padding-right: 20px;">
+                    <div class="contexto">Privacidad y Seguridad Legal</div>
+                    <div class="enunciado">El Tratamiento de Datos</div>
+                    <div class="solucion" style="font-size: 1.2rem;">
+                        <span class="critical">MENORES DE EDAD</span><br><br>
+                        Las fichas en papel exponen datos sensibles (RGPD). La digitalización traslada la información a un entorno cifrado (OAuth 2.0).
+                    </div>
+                </div>
+                <div style="font-size: 6rem; opacity: 0.3;">🔒</div>
+            </div>
+        </div>
+
+        <div class="block q4-block" id="tech">
+            <span class="tag">04. SISTEMA</span>
+            <div class="contexto">Stack Tecnológico</div>
+            <div class="enunciado">Arquitectura TO-BE</div>
+            <div class="solucion">
+                <span class="highlight">Frontend:</span> React<br>
+                <span class="highlight">Backend:</span> Node.js<br>
+                <span class="highlight">BD:</span> MongoDB<br>
+                <span class="highlight">Cloud:</span> Google Cloud
+            </div>
+        </div>
+
+        <div class="block q5-block" id="plan">
+            <span class="tag">05. CRONOGRAMA</span>
+            <div class="contexto">Fases de Ejecución</div>
+            <div class="enunciado">Plan de Despliegue</div>
+            <table class="table-timeline">
+                <tr><th>Mes</th><th>Fase</th></tr>
+                <tr><td><strong>Ene - Feb</strong></td><td>Módulo inscripciones online</td></tr>
+                <tr><td><strong>Marzo</strong></td><td>API de Brackets</td></tr>
+                <tr><td><strong>Abril</strong></td><td>Stress Testing</td></tr>
+                <tr><td><strong>Mayo</strong></td><td>Capacitación arbitral</td></tr>
+            </table>
+        </div>
+
+        <div class="block q8-block">
+            <span class="tag" style="background: var(--c5); color: var(--white);">06. CIERRE</span>
+            <div class="contexto">Escalabilidad</div>
+            <div class="big-story">PREPARADOS PARA CRECER</div>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>Plan de Digitalización elaborado por <span>Hiem Nain, Unax Carazo, Diego Castillo y Carlos Cifuentes</span> (DAW 1º).</p>
+    </footer>
+
+    <div id="myModal" class="modal">
+        <span class="close-modal">&times;</span>
+        <img class="modal-content" id="img01">
+    </div>
+
+    <script>
+        var modal = document.getElementById("myModal");
+        var img = document.getElementById("myImg");
+        var caption = document.getElementById("myCaption");
+        var modalImg = document.getElementById("img01");
+        
+        // Abrir al hacer clic en la imagen
+        img.onclick = function(){
+            modal.style.display = "block";
+            modalImg.src = this.src;
+        }
+
+        // También abrir al hacer clic en el texto descriptivo
+        caption.onclick = function(){
+            modal.style.display = "block";
+            modalImg.src = img.src;
+        }
+
+        var span = document.getElementsByClassName("close-modal")[0];
+
+        span.onclick = function() { 
+            modal.style.display = "none";
+        }
+
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                modal.style.display = "none";
+            }
+        }
+    </script>
+</body>
+</html>
